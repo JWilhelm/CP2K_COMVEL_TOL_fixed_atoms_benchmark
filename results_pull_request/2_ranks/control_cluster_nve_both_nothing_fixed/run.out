@@ -1,0 +1,1531 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 22:06:52.172
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login3
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1105467
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   e6d9c78a69
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 22:05:02
+ CP2K| Program compiled on                                                login3
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/...
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                        run
+ GLOBAL| Run type                                                             MD
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526935252     526935252     526935252     526935252
+ MEMORY| MemFree             203480112     203480112     203480112     203480112
+ MEMORY| Buffers                   176           176           176           176
+ MEMORY| Cached              148083936     148083936     148083936     148083936
+ MEMORY| Slab                 38983636      38983636      38983636      38983636
+ MEMORY| SReclaimable         33859776      33859776      33859776      33859776
+ MEMORY| MemLikelyFree       374950184     374950184     374950184     374950184
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+
+                      ************* ******** ***********   
+                     ************* **********************  
+                     ****     **** ****      ***********   
+                     ******** ****  *******     ****       
+                     *******  ****   *******   ****        
+                     ****     ****       ****  ****        
+                     ****     **** **********  ****        
+                      ****     **** ********    ****       
+                     FRONTIERS IN SIMULATION TECHNOLOGY    
+                                                           
+                        C.J. Mundy, S. Balasubramanian,    
+                     Ken Bagchi, J. Hutter, Ari Seitsonen  
+                      IFW Kuo, T. Laino, J. VandeVondele   
+                                 Version 1.0               
+
+                                                           
+
+ EWALD|                                                                 not used
+
+ FORCEFIELD| Total charge of the classical system:                  0.0000000000
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ SPLINE_INFO| Generating 1 splines for NONBONDED14 interactions 
+              Due to 1 different atomic kinds
+  ...1
+ SPLINE_INFO| Number of unique splines computed:            1
+
+ SPLINE_INFO| Generating 1 splines for NONBONDED interactions 
+              Due to 1 different atomic kinds
+  ...1
+ SPLINE_INFO| Number of unique splines computed:            1
+
+ MD_PAR| Molecular dynamics protocol (MD input parameters)
+ MD_PAR| Ensemble type                                                       NVE
+ MD_PAR| Number of time steps                                                500
+ MD_PAR| Time step [fs]                                                 2.000000
+ MD_PAR| Temperature [K]                                               15.000000
+ MD_PAR| Temperature tolerance [K]                                      0.000000
+ MD_PAR| Print MD information every                                   50 step(s)
+ MD_PAR| File type   Print frequency [steps]                          File names
+ MD_PAR| Coordinates         50                                    run-pos-1.xyz
+ MD_PAR| Velocities          50                                    run-vel-1.xyz
+ MD_PAR| Energies             1                                       run-1.ener
+ MD_PAR| Dump                20                                    run-1.restart
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      2.71720692063E+07   2.71720692063E+07   2.71720692063E+07
+ ROT|      x              1.000000000000      0.000000000000     -0.000000000000
+ ROT|      y              0.000000000000      0.000000000000      1.000000000000
+ ROT|      z              0.000000000000      1.000000000000      0.000000000000
+ ROT| Number of rotovibrational vectors                                        6
+
+ DOF| Calculation of degrees of freedom
+ DOF| Number of atoms                                                         13
+ DOF| Number of intramolecular constraints                                     0
+ DOF| Number of intermolecular constraints                                     0
+ DOF| Invariants (translations + rotations)                                    6
+ DOF| Degrees of freedom                                                      33
+
+ DOF| Restraints information
+ DOF| Number of intramolecular restraints                                      0
+ DOF| Number of intermolecular restraints                                      0
+
+ MD_VEL| Velocities initialization
+ MD_VEL| Initial temperature [K]                                       15.000000
+ MD_VEL| COM velocity             0.0000000000    -0.0000000000    -0.0000000000
+ MD_VEL| COM position             0.0000000000     0.0000000000     0.0000000000
+ MD_VEL| Angular velocity        -0.0000009780    -0.0000017293     0.0000003572
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015869652903500
+
+ MD_INI| MD initialization
+ MD_INI| Potential energy [hartree]                          -0.158696529035E-01
+ MD_INI| Kinetic energy [hartree]                             0.783786797463E-03
+ MD_INI| Temperature [K]                                               15.000000
+ MD_INI| Pressure [bar]                                       6.591933352011E+00
+ MD_INI| Cell volume [bohr^3]                                 4.318934133178E+05
+ MD_INI| Cell volume [ang^3]                                  6.400000000000E+04
+ MD_INI| Cell lengths [bohr]      7.55890453E+01  7.55890453E+01  7.55890453E+01
+ MD_INI| Cell lengths [ang]       4.00000000E+01  4.00000000E+01  4.00000000E+01
+ MD_INI| Cell angles [deg]        9.00000000E+01  9.00000000E+01  9.00000000E+01
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015870512600429
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015871244223593
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015871847231811
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015872321647938
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015872667778944
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015872886223786
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015872977881822
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015872943948015
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015872785909457
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015872505540922
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015872104899332
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015871586315703
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015870952385498
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015870205958079
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015869350125212
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015868388206026
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015867323725470
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015866160377681
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015864902027591
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015863552707758
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015862116610498
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015860598074806
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015859001569911
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015857331676741
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015855593073866
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015853790521520
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015851928834064
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015850012848247
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015848047420857
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015846037414126
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015843987684348
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015841903072051
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015839788386381
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015837648389243
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015835487779776
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015833311179135
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015831123103240
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015828927930976
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015826729912058
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015824533152663
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015822341611690
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015820159092466
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015817989231953
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015815835489992
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015813701137242
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015811589249077
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015809502699057
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015807444152251
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015805416058899
+
+ ---------------------------
+ MD STEP:           50 / 500
+ ---------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015803420646354
+
+ MD_VEL| Temperature scaled to requested temperature
+ MD_VEL| Old temperature [K]                                           12.673506
+ MD_VEL| New temperature [K]                                           12.673506
+ MD_VEL| Old VCOM [a.u.]          0.0000000000     0.0000000000    -0.0000000000
+ MD_VEL| New VCOM [a.u.]          0.0000000000     0.0000000000     0.0000000000
+ MD_VEL| Old VANG [a.u.]         -0.0000000000    -0.0000000000    -0.0000000000
+ MD_VEL| New VANG [a.u.]         -0.0000000000    -0.0000000000    -0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                              50
+ MD| Time [fs]                                                        100.000000
+ MD| Conserved quantity [hartree]                            -0.151411988776E-01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.000228             0.000348
+ MD| Energy drift per atom [K]          -0.134405280479E+01  -0.131731713590E+01
+ MD| Potential energy [hartree]         -0.158034206464E-01  -0.158484503544E-01
+ MD| Kinetic energy [hartree]            0.662221768741E-03   0.708352146218E-03
+ MD| Temperature [K]                              12.673506            13.556342
+ MD| Pressure [bar]                      4.810535160840E+00   5.866516966585E+00
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     149
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015801459916482
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015799535644499
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015797649376714
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015795802427551
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015793995878884
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015792230582896
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015790507162024
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015788826004827
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015787187254945
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015785590819059
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015784036387640
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015782523440789
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015781051255489
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015779618910612
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015778225290858
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015776869096053
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015775548844378
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015774262882288
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015773009394946
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015771786416386
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015770591840461
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015769423429977
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015768278826918
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015767155562224
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015766051060062
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015764962646692
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015763887567701
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015762822999038
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015761766057132
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015760713806516
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015759663270907
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015758611444987
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015757555303032
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015756491800933
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015755417885154
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015754330510877
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015753226650086
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015752103294351
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015750957466025
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015749786229360
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015748586694033
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015747356021702
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015746091436124
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015744790229775
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015743449770851
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015742067505791
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015740640951543
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015739167700804
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015737645431960
+
+ ---------------------------
+ MD STEP:          100 / 500
+ ---------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015736071921891
+ MD_VEL| Old VCOM [a.u.]         -0.0000000000     0.0000000000     0.0000000000
+ MD_VEL| New VCOM [a.u.]         -0.0000000000    -0.0000000000    -0.0000000000
+ MD_VEL| Old VANG [a.u.]          0.0000000000    -0.0000000000     0.0000000000
+ MD_VEL| New VANG [a.u.]          0.0000000000    -0.0000000000     0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                             100
+ MD| Time [fs]                                                        200.000000
+ MD| Conserved quantity [hartree]                            -0.151412029728E-01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.000269             0.000337
+ MD| Energy drift per atom [K]          -0.134415227942E+01  -0.133069816348E+01
+ MD| Potential energy [hartree]         -0.157360719219E-01  -0.158076190002E-01
+ MD| Kinetic energy [hartree]            0.594868949047E-03   0.666969914201E-03
+ MD| Temperature [K]                              11.384517            12.764375
+ MD| Pressure [bar]                      9.598804201325E-01   4.412548990406E+00
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     149
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015734445050655
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015732762805111
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015731023282087
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015729224690439
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015727365351887
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015725443703898
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015723458302224
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015721407822281
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015719291060137
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015717106931916
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015714854467573
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015712532814785
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015710141241129
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015707679133659
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015705145998073
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015702541459680
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015699865260056
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015697117254698
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015694297414331
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015691405821731
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015688442661726
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015685408206181
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015682302817948
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015679126965206
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015675881219177
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015672566248776
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015669182816979
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015665731769873
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015662214038850
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015658630645354
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015654982698268
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015651271389557
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015647497992322
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015643663858314
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015639770414837
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015635819161633
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015631811667717
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015627749568100
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015623634560637
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015619468402937
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015615252908079
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015610989937455
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015606681387710
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015602329198382
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015597935352809
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015593501875008
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015589030818569
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015584524259155
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015579984304573
+
+ ---------------------------
+ MD STEP:          150 / 500
+ ---------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015575413093277
+ MD_VEL| Old VCOM [a.u.]          0.0000000000     0.0000000000    -0.0000000000
+ MD_VEL| New VCOM [a.u.]          0.0000000000     0.0000000000    -0.0000000000
+ MD_VEL| Old VANG [a.u.]         -0.0000000000     0.0000000000     0.0000000000
+ MD_VEL| New VANG [a.u.]         -0.0000000000     0.0000000000     0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                             150
+ MD| Time [fs]                                                        300.000000
+ MD| Conserved quantity [hartree]                            -0.151411998416E-01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.000290             0.000344
+ MD| Energy drift per atom [K]          -0.134407622119E+01  -0.133517890267E+01
+ MD| Potential energy [hartree]         -0.155754130933E-01  -0.157608654009E-01
+ MD| Kinetic energy [hartree]            0.434213251643E-03   0.620031849171E-03
+ MD| Temperature [K]                               8.309911            11.866081
+ MD| Pressure [bar]                     -2.857119298099E+00   2.579549227995E+00
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     149
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015570812791677
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015566185591543
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015561533707454
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015556859373471
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015552164836538
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015547452357099
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015542724207043
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015537982668831
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015533230033659
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015528468599112
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015523700665142
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015518928531465
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015514154499124
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015509380868879
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015504609939351
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015499844005214
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015495085354742
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015490336264211
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015485598998476
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015480875810682
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015476168931469
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015471480567944
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015466812911899
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015462168138720
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015457548404565
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015452955846501
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015448392581452
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015443860700588
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015439362269934
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015434899332936
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015430473909867
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015426087997085
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015421743566473
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015417442564613
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015413186911971
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015408978502142
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015404819201127
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015400710846612
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015396655247324
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015392654182318
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015388709399915
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015384822617587
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015380995521628
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015377229766646
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015373526975073
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015369888736704
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015366316608267
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015362812113006
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015359376739985
+
+ ---------------------------
+ MD STEP:          200 / 500
+ ---------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015356011937563
+ MD_VEL| Old VCOM [a.u.]          0.0000000000     0.0000000000     0.0000000000
+ MD_VEL| New VCOM [a.u.]         -0.0000000000     0.0000000000     0.0000000000
+ MD_VEL| Old VANG [a.u.]          0.0000000000     0.0000000000    -0.0000000000
+ MD_VEL| New VANG [a.u.]          0.0000000000     0.0000000000     0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                             200
+ MD| Time [fs]                                                        400.000000
+ MD| Conserved quantity [hartree]                            -0.151411927650E-01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.000285             0.000347
+ MD| Energy drift per atom [K]          -0.134390432760E+01  -0.133737949279E+01
+ MD| Potential energy [hartree]         -0.153560119376E-01  -0.156851791613E-01
+ MD| Kinetic energy [hartree]            0.214819172548E-03   0.544255014470E-03
+ MD| Temperature [K]                               4.111179            10.415875
+ MD| Pressure [bar]                     -5.130314124197E+00   8.954088586224E-01
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     149
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015352719113620
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015349499641332
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015346354859119
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015343286070352
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015340294543086
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015337381509799
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015334548166664
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015331795669327
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015329125134406
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015326537642135
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015324034236267
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015321615923890
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015319283675128
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015317038422556
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015314881061323
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015312812449114
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015310833405991
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015308944714232
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015307147118187
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015305441324124
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015303828000042
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015302307775399
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015300881241084
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015299548948764
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015298311411038
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015297169101636
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015296122455006
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015295171866439
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015294317692071
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015293560248763
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015292899813987
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015292336625704
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015291870882187
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015291502739649
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015291232311318
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015291059670518
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015290984850823
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015291007845940
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015291128609591
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015291347055395
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015291663056628
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015292076446137
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015292587016376
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015293194519253
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015293898665966
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015294699126999
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015295595532049
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015296587469802
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015297674485823
+
+ ---------------------------
+ MD STEP:          250 / 500
+ ---------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015298856082881
+
+ MD_VEL| Temperature scaled to requested temperature
+ MD_VEL| Old temperature [K]                                            3.017368
+ MD_VEL| New temperature [K]                                            3.017368
+ MD_VEL| Old VCOM [a.u.]         -0.0000000000     0.0000000000     0.0000000000
+ MD_VEL| New VCOM [a.u.]         -0.0000000000     0.0000000000    -0.0000000000
+ MD_VEL| Old VANG [a.u.]         -0.0000000000     0.0000000000    -0.0000000000
+ MD_VEL| New VANG [a.u.]         -0.0000000000     0.0000000000    -0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                             250
+ MD| Time [fs]                                                        500.000000
+ MD| Conserved quantity [hartree]                            -0.151411911944E-01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001072             0.000358
+ MD| Energy drift per atom [K]          -0.134386617666E+01  -0.133867794630E+01
+ MD| Potential energy [hartree]         -0.152988560829E-01  -0.156096513140E-01
+ MD| Kinetic energy [hartree]            0.157664888486E-03   0.468673711635E-03
+ MD| Temperature [K]                               3.017368             8.969411
+ MD| Pressure [bar]                     -5.762114132380E+00  -4.010590071140E-01
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     149
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015300131722588
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015301500825462
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015302962770923
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015304516897230
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015306162501386
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015307898838968
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015309725122953
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015311640522653
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015313644165475
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015315735137116
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015317912481547
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015320175201011
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015322522255971
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015324952565125
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015327465004521
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015330058404598
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015332731552951
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015335483195338
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015338312035783
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015341216736669
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015344195918648
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015347248160756
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015350372000765
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015353565935372
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015356828420337
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015360157869824
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015363552656890
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015367011114155
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015370531532224
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015374112159901
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015377751206039
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015381446840318
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015385197193174
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015389000356145
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015392854382241
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015396757286861
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015400707048475
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015404701609392
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015408738876473
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015412816721831
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015416932983568
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015421085465349
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015425271935019
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015429490128008
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015433737748795
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015438012471847
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015442311942441
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015446633774053
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015450975549112
+
+ ---------------------------
+ MD STEP:          300 / 500
+ ---------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015455334820424
+ MD_VEL| Old VCOM [a.u.]          0.0000000000    -0.0000000000    -0.0000000000
+ MD_VEL| New VCOM [a.u.]         -0.0000000000     0.0000000000     0.0000000000
+ MD_VEL| Old VANG [a.u.]          0.0000000000     0.0000000000     0.0000000000
+ MD_VEL| New VANG [a.u.]          0.0000000000     0.0000000000     0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                             300
+ MD| Time [fs]                                                        600.000000
+ MD| Conserved quantity [hartree]                            -0.151411964333E-01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.000277             0.000355
+ MD| Energy drift per atom [K]          -0.134399343234E+01  -0.133955114342E+01
+ MD| Potential energy [hartree]         -0.154553348204E-01  -0.155689163685E-01
+ MD| Kinetic energy [hartree]            0.314138387091E-03   0.427902817846E-03
+ MD| Temperature [K]                               6.011936             8.189143
+ MD| Pressure [bar]                     -4.687262582844E+00  -1.228919447623E+00
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     149
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015459709107607
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015464095904553
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015468492679236
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015472896877075
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015477305923296
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015481717224790
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015486128171490
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015490536138037
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015494938485929
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015499332565357
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015503715715069
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015508085264077
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015512438535768
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015516772850103
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015521085525775
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015525373882229
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015529635241015
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015533866927959
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015538066276608
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015542230630902
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015546357347081
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015550443792469
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015554487350148
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015558485423602
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015562435438510
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015566334838799
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015570181093721
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015573971704078
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015577704205006
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015581376157088
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015584985136190
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015588528754280
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015592004664866
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015595410568387
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015598744218429
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015602003425226
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015605186056809
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015608290043175
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015611313379185
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015614254121384
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015617110397643
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015619880412674
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015622562451398
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015625154881561
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015627656157167
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015630064821326
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015632379509291
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015634598952679
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015636721982770
+
+ ---------------------------
+ MD STEP:          350 / 500
+ ---------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015638747533744
+ MD_VEL| Old VCOM [a.u.]          0.0000000000    -0.0000000000    -0.0000000000
+ MD_VEL| New VCOM [a.u.]          0.0000000000    -0.0000000000     0.0000000000
+ MD_VEL| Old VANG [a.u.]         -0.0000000000     0.0000000000     0.0000000000
+ MD_VEL| New VANG [a.u.]         -0.0000000000     0.0000000000     0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                             350
+ MD| Time [fs]                                                        700.000000
+ MD| Conserved quantity [hartree]                            -0.151412047974E-01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.000281             0.000356
+ MD| Energy drift per atom [K]          -0.134419659853E+01  -0.134020157556E+01
+ MD| Potential energy [hartree]         -0.156387475337E-01  -0.155675105980E-01
+ MD| Kinetic energy [hartree]            0.497542736343E-03   0.426470269972E-03
+ MD| Temperature [K]                               9.521902             8.161727
+ MD| Pressure [bar]                     -1.599086541309E+00  -1.522875876407E+00
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     149
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015640674644905
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015642502462470
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015644230240652
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015645857345550
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015647383259640
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015648807585328
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015650130045520
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015651350481309
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015652468855463
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015653485249598
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015654399870731
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015655213049256
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015655925242696
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015656537041347
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015657049168254
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015657462480220
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015657777969374
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015657996759722
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015658120113464
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015658149432010
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015658086247700
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015657932218476
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015657689135524
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015657358926356
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015656943653653
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015656445513420
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015655866831768
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015655210060741
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015654477773609
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015653672663930
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015652797543767
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015651855341534
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015650849097381
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015649781958902
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015648657175805
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015647478092173
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015646248144710
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015644970858044
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015643649838956
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015642288770329
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015640891404819
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015639461557693
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015638003095952
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015636519933837
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015635016028022
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015633495369904
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015631961974358
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015630419868157
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015628873086445
+
+ ---------------------------
+ MD STEP:          400 / 500
+ ---------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015627325668124
+
+ MD_VEL| Temperature scaled to requested temperature
+ MD_VEL| Old temperature [K]                                            9.303403
+ MD_VEL| New temperature [K]                                            9.303403
+ MD_VEL| Old VCOM [a.u.]          0.0000000000    -0.0000000000     0.0000000000
+ MD_VEL| New VCOM [a.u.]         -0.0000000000    -0.0000000000    -0.0000000000
+ MD_VEL| Old VANG [a.u.]          0.0000000000     0.0000000000    -0.0000000000
+ MD_VEL| New VANG [a.u.]          0.0000000000     0.0000000000    -0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                             400
+ MD| Time [fs]                                                        800.000000
+ MD| Conserved quantity [hartree]                            -0.151412000244E-01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.000205             0.000354
+ MD| Energy drift per atom [K]          -0.134408066159E+01  -0.134069804658E+01
+ MD| Potential energy [hartree]         -0.156273256681E-01  -0.155776461460E-01
+ MD| Kinetic energy [hartree]            0.486125643685E-03   0.436585379050E-03
+ MD| Temperature [K]                               9.303403             8.355309
+ MD| Pressure [bar]                      2.983385840203E+00  -1.245413943805E+00
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     149
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015625781647801
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015624245042522
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015622719839777
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015621209993236
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015619719417916
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015618251983329
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015616811502751
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015615401725903
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015614026330356
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015612688912045
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015611392980056
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015610141949256
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015608939130389
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015607787718884
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015606690794200
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015605651314147
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015604672108608
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015603755873465
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015602905162707
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015602122379850
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015601409777007
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015600769449853
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015600203337015
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015599713217530
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015599300708258
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015598967261787
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015598714164793
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015598542536233
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015598453325834
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015598447308664
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015598525079687
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015598687064170
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015598933523528
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015599264557839
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015599680102985
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015600179935806
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015600763683052
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015601430826128
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015602180705241
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015603012525465
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015603925355408
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015604918123242
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015605989639264
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015607138605248
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015608363619983
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015609663189339
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015611035736031
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015612479608361
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015613993089167
+
+ ---------------------------
+ MD STEP:          450 / 500
+ ---------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015615574404920
+ MD_VEL| Old VCOM [a.u.]          0.0000000000     0.0000000000     0.0000000000
+ MD_VEL| New VCOM [a.u.]          0.0000000000     0.0000000000    -0.0000000000
+ MD_VEL| Old VANG [a.u.]          0.0000000000     0.0000000000     0.0000000000
+ MD_VEL| New VANG [a.u.]          0.0000000000     0.0000000000     0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                             450
+ MD| Time [fs]                                                        900.000000
+ MD| Conserved quantity [hartree]                            -0.151411973553E-01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.000253             0.000343
+ MD| Energy drift per atom [K]          -0.134401582838E+01  -0.134106538222E+01
+ MD| Potential energy [hartree]         -0.156155744049E-01  -0.155808969660E-01
+ MD| Kinetic energy [hartree]            0.474377049573E-03   0.439821076291E-03
+ MD| Temperature [K]                               9.078560             8.417233
+ MD| Pressure [bar]                      6.312415365455E+00  -5.601253287482E-01
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     149
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015617221734902
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015618933220459
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015620706974129
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015622541087080
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015624433635888
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015626382693885
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015628386341437
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015630442671339
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015632549798057
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015634705867045
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015636909055894
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015639157586757
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015641449738965
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015643783855864
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015646158344326
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015648571664505
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015651022353494
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015653509031158
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015656030402653
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015658585267095
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015661172519737
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015663791151557
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015666440253709
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015669119020597
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015671826749438
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015674562834849
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015677326767897
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015680118136617
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015682936623006
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015685781999148
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015688654123062
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015691552935593
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015694478455185
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015697430771920
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015700410040988
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015703416475597
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015706450337328
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015709511922553
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015712601559369
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015715719600668
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015718866414947
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015722042373433
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015725247834790
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015728483134000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015731748575656
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015735044431938
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015738370932541
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015741728254551
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015745116512612
+
+ ---------------------------
+ MD STEP:          500 / 500
+ ---------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.015748535747834
+ MD_VEL| Old VCOM [a.u.]         -0.0000000000     0.0000000000     0.0000000000
+ MD_VEL| New VCOM [a.u.]          0.0000000000     0.0000000000     0.0000000000
+ MD_VEL| Old VANG [a.u.]         -0.0000000000     0.0000000000    -0.0000000000
+ MD_VEL| New VANG [a.u.]         -0.0000000000     0.0000000000    -0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                             500
+ MD| Time [fs]                                                       1000.000000
+ MD| Conserved quantity [hartree]                            -0.151411998745E-01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.001222             0.000336
+ MD| Energy drift per atom [K]          -0.134407702008E+01  -0.134136583943E+01
+ MD| Potential energy [hartree]         -0.157485357478E-01  -0.155904472050E-01
+ MD| Kinetic energy [hartree]            0.607335873311E-03   0.449358945931E-03
+ MD| Temperature [K]                              11.623107             8.599767
+ MD| Pressure [bar]                      6.214403103639E+00   1.520634258556E-01
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     149
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 149
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast              500                      4.
+ MP_Allreduce         6035                     95.
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.004    0.004    0.180    0.180
+ qs_mol_dyn_low                       1  2.0    0.008    0.008    0.172    0.173
+ velocity_verlet                    500  3.0    0.018    0.019    0.082    0.107
+ md_write_output                    501  4.0    0.042    0.069    0.065    0.091
+ md_output                          500  3.0    0.001    0.001    0.065    0.089
+ mp_sum_dm                         2503  5.0    0.034    0.060    0.034    0.060
+ update_particle_set               1000  4.0    0.001    0.001    0.032    0.058
+ fist_calc_energy_force             501  4.0    0.005    0.005    0.027    0.028
+ write_trajectory                  2004  5.0    0.017    0.018    0.017    0.018
+ force_nonbond                      501  5.0    0.012    0.013    0.012    0.013
+ mp_sum_d                          1766  3.3    0.005    0.007    0.005    0.007
+ angvel_control                     500  3.0    0.003    0.003    0.006    0.006
+ mp_max_l                           524  4.9    0.004    0.004    0.004    0.004
+ restraint_control                  501  4.0    0.001    0.001    0.004    0.004
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 0
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-22 22:06:52.637
+ ***** ** ***  *** **   PROGRAM RAN ON                                    login3
+ **    ****   ******    PROGRAM RAN BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1105467
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/...
